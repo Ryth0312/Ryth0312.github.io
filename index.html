@@ -7,7 +7,7 @@
   <meta name="description" content="Zheyu Shi studies statistical decision theory, partial identification, and the value of information at Brown University.">
   <title>Zheyu Shi · Research</title>
   <link rel="canonical" href="https://ryth0312.github.io/">
-  <link rel="stylesheet" href="style.css?v=research-highlights">
+  <link rel="stylesheet" href="style.css?v=first-author-research">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -20,11 +20,12 @@
       <div class="intro-copy">
         <p class="eyebrow">Brown University · Computer Science</p>
         <h1 id="intro-title">Zheyu Shi</h1>
-        <p class="lead">I study which uncertainties matter when scientists have to make a decision.</p>
+        <p class="lead">I study when we can act on incomplete data and what an extra measurement is worth.</p>
         <p class="bio">I’m a master’s student in computer science at Brown. My research spans partial identification, statistical decision theory, and Bayesian computation.</p>
         <div class="contact"><a class="cv" href="Zheyu_Shi_CV.pdf?v=purification-voi-3">Curriculum vitae <span aria-hidden="true">↗</span></a><a class="email" href="mailto:zheyu_shi@brown.edu">zheyu_shi@brown.edu</a></div>
       </div>
-      <section class="study" aria-label="Research highlights">
+      <section class="study" aria-labelledby="highlight-title">
+        <p class="eyebrow" id="highlight-title">First-author research</p>
         <input type="radio" name="highlight" id="show-purity" aria-controls="purity-story" checked>
         <label for="show-purity">Antibody purification</label>
         <input type="radio" name="highlight" id="show-value" aria-controls="value-story">
@@ -32,14 +33,14 @@
         <div class="study-panel" id="purity-story">
           <h2 id="study-title">Can we rank two methods when their purity ranges overlap?</h2>
           <img src="images/purity-ranges.png" width="1260" height="504" alt="On run A2, the best achievable purity ranges from 54.04% to 74.05% for detector triggers and from 72.97% to 94.21% for flexible timing.">
-          <p class="study-note">Both methods draw from the same batch. For every composition profile we allowed on run A2, the best flexible collection window beat the best eligible detector trigger by <strong>at least 12.27 percentage points</strong>.</p>
-          <a class="study-link" href="#chromatography">See the assumptions <span aria-hidden="true">↓</span></a>
+          <p class="study-note">The two endpoints in the shaded band require different protein profiles. When we compare both methods on the same profile, flexible timing leads by <strong>at least 12.27 percentage points</strong> on run A2.</p>
+          <a class="study-link" href="#chromatography">How we bound the difference <span aria-hidden="true">↓</span></a>
         </div>
         <div class="study-panel" id="value-story">
-          <h2>When is an extra measurement worth the most?</h2>
+          <h2>When is a test worth the most?</h2>
           <img src="images/measurement-value.png" width="1260" height="504" alt="In a two-group example, the reduction in expected loss peaks at 0.084 when group 1 makes up 60% of the population.">
-          <p class="study-note">In this example, a test helps most at a <strong>60/40 population mix</strong>, where the two choices have equal expected loss before testing. To quantify uncertainty in the gain, we also account for uncertainty in where the tie occurs.</p>
-          <a class="study-link" href="#information">Explore the method <span aria-hidden="true">↓</span></a>
+          <p class="study-note">In this example, the test helps most at a <strong>60/40 population mix</strong>, where two actions tie before testing. Despite the kink, the estimated peak height is asymptotically normal. We characterize which ties allow this.</p>
+          <a class="study-link" href="#information">How we quantify uncertainty <span aria-hidden="true">↓</span></a>
         </div>
       </section>
     </section>
@@ -48,19 +49,28 @@
       <article class="paper" id="chromatography">
         <div class="paper-meta"><b>Applied statistics</b><span>Under review at JASA ACS</span></div>
         <div class="paper-copy">
-          <h3>Timing antibody collection with incomplete measurements</h3>
+          <h3>Ranking antibody collection strategies with sparse data</h3>
           <p class="authors"><strong>Zheyu Shi</strong>, Dongni Ji, Weijie Xu, Dongmei Han, Simon Hsu, Ran Chen</p>
-          <p>Only occasional samples reveal the composition of a protein stream. We use linear programming to bound the purity gain from flexible collection times over 21 candidate detector rules.</p>
-          <p>Across three runs, the minimum gains were 0, 12.27 and 8.53 percentage points. We required at least 50% recovery of eluted protein and allowed each gap’s mean purity to fall up to 10 points outside the range of its neighboring samples.</p>
+          <p>A detector tracks total protein continuously, but only occasional samples reveal purity. Could choosing collection times freely yield purer material than using detector thresholds?</p>
+          <p>I developed a linear programming method that compares both strategies on each feasible protein profile. The <strong>sharp lower bound on the purity gain</strong> was positive on two of three runs despite overlapping purity ranges.</p>
+          <details>
+            <summary>Assumptions and results by run</summary>
+            <p>We compared the best freely timed window with the best eligible rule among 21 detector settings. We optimized start and stop times without discretizing time and required both strategies to recover at least half the protein. We allowed mean purity in each gap to fall up to 10 percentage points outside the range of neighboring samples. The minimum gains were 0 points on A1, 12.27 on A2 and 8.53 on A3.</p>
+          </details>
           <div class="links"><a href="papers/antibody-purification.pdf">Main text</a><a href="papers/antibody-purification-supplement.pdf">Supplement</a></div>
         </div>
       </article>
       <article class="paper" id="information">
         <div class="paper-meta"><b>Statistical theory</b><span>Working paper</span></div>
         <div class="paper-copy">
-          <h3>Confidence intervals for the value of a measurement</h3>
+          <h3>Confidence intervals for the maximum value of information</h3>
           <p class="authors"><strong>Zheyu Shi</strong>, Dongni Ji, Weijie Xu, Dongmei Han, Simon Hsu, Ran Chen</p>
-          <p>How much can a categorical measurement reduce expected loss, and which population mix benefits most? We derive confidence intervals for the maximum gain and show when ties between decisions still allow standard normal inference.</p>
+          <p>How much can a categorical test reduce expected loss in the population mix that benefits most? Searching over mixes and decision rules can make pure noise look useful.</p>
+          <p>In our classification example, coverage of nominal 95% Wald and Gaussian bootstrap intervals can approach zero. Our <strong>split-sample interval maintains uniform asymptotic coverage</strong> as the number of categories grows.</p>
+          <details>
+            <summary>How the interval works</summary>
+            <p>We choose a population mix and a decision rule on training data. Evaluating that pair on independent observations gives a lower confidence bound on the maximum gain. We use the full sample for the upper bound, so the interval can remain valid even when the training data do not identify the best rule.</p>
+          </details>
           <div class="links"><a href="papers/value-of-information.pdf">Main text</a><a href="papers/value-of-information-supplement.pdf">Supplement</a></div>
         </div>
       </article>
