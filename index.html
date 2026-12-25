@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f4">
-  <meta name="description" content="Zheyu Shi is a computer science master's student at Brown University studying Bayesian computation, uncertainty quantification, and scientific decision-making.">
+  <meta name="description" content="Zheyu Shi studies statistical decision theory, partial identification, and the value of information at Brown University.">
   <title>Zheyu Shi · Research</title>
   <link rel="canonical" href="https://ryth0312.github.io/">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=research-highlights">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -21,27 +21,47 @@
         <p class="eyebrow">Brown University · Computer Science</p>
         <h1 id="intro-title">Zheyu Shi</h1>
         <p class="lead">I study which uncertainties matter when scientists have to make a decision.</p>
-        <p class="bio">I’m a master’s student in computer science at Brown. My research connects Bayesian computation, mechanistic models, and experimental design.</p>
-        <div class="contact"><a class="cv" href="Zheyu_Shi_CV.pdf">Curriculum vitae <span aria-hidden="true">↗</span></a><a class="email" href="mailto:zheyu_shi@brown.edu">zheyu_shi@brown.edu</a></div>
+        <p class="bio">I’m a master’s student in computer science at Brown. My research spans partial identification, statistical decision theory, and Bayesian computation.</p>
+        <div class="contact"><a class="cv" href="Zheyu_Shi_CV.pdf?v=purification-voi">Curriculum vitae <span aria-hidden="true">↗</span></a><a class="email" href="mailto:zheyu_shi@brown.edu">zheyu_shi@brown.edu</a></div>
       </div>
-      <section class="study" aria-labelledby="study-title">
-        <p class="eyebrow">From my chromatography study</p>
-        <h2 id="study-title">When can we simplify a posterior and keep the same decision?</h2>
-        <p class="study-note">For each antibody, we had just 3–5 experiments to fit a 20-parameter model and choose among 24 purification settings. We developed a paired Monte Carlo method to certify when a simpler posterior still selects the setting with the lowest expected shortfall in purity and yield.</p>
-        <p class="study-note">At the reference fit, <strong>each antibody kept its preferred setting under both simplifications</strong>. Our method certified all six cases with 95% simultaneous confidence across 138 comparisons.</p>
-        <a class="study-link" href="#chromatography">Read about the study <span aria-hidden="true">↓</span></a>
+      <section class="study" aria-label="Research highlights">
+        <input type="radio" name="highlight" id="show-purity" aria-controls="purity-story" checked>
+        <label for="show-purity">Antibody purification</label>
+        <input type="radio" name="highlight" id="show-value" aria-controls="value-story">
+        <label for="show-value">Value of information</label>
+        <div class="study-panel" id="purity-story">
+          <h2 id="study-title">Can we rank two methods when their purity ranges overlap?</h2>
+          <img src="images/purity-ranges.png" width="1260" height="504" alt="On run A2, the best achievable purity ranges from 54.04% to 74.05% for detector triggers and from 72.97% to 94.21% for flexible timing.">
+          <p class="study-note">Both methods draw from the same batch. For every composition profile we allowed on run A2, the best flexible collection window beat the best eligible detector trigger by <strong>at least 12.27 percentage points</strong>.</p>
+          <a class="study-link" href="#chromatography">See the assumptions <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="study-panel" id="value-story">
+          <h2>When is an extra measurement worth the most?</h2>
+          <img src="images/measurement-value.png" width="1260" height="504" alt="In a two-group example, the reduction in expected loss peaks at 0.084 when group 1 makes up 60% of the population.">
+          <p class="study-note">In this example, a test helps most at a <strong>60/40 population mix</strong>, where the two choices have equal expected loss before testing. To quantify uncertainty in the gain, we also account for uncertainty in where the tie occurs.</p>
+          <a class="study-link" href="#information">Explore the method <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
     </section>
     <section id="publications" aria-labelledby="pub-title">
       <h2 class="section-title" id="pub-title">Publications &amp; manuscripts</h2>
       <article class="paper" id="chromatography">
-        <div class="paper-meta"><b>JASA</b><span>Under review</span></div>
+        <div class="paper-meta"><b>Applied statistics</b><span>Manuscript</span></div>
         <div class="paper-copy">
-          <h3>Bayesian decisions for antibody purification</h3>
+          <h3>Timing antibody collection with incomplete measurements</h3>
           <p class="authors"><strong>Zheyu Shi</strong>, Dongni Ji, Weijie Xu, Dongmei Han, Simon Hsu, Ran Chen</p>
-          <p>With three to five runs per antibody product, several parameter settings can explain the same data. We derive conditions under which simplifying a posterior preserves the choice among purification conditions. In one product, the best choice was stable, yet no candidate met the required probability of satisfying both purity and yield specifications.</p>
-          <p class="venue">Journal of the American Statistical Association · Research at Henlius with Ran Chen</p>
-          <div class="links"><a href="papers/jasa.pdf">Manuscript <span aria-hidden="true">↗</span></a><a href="papers/supplement-a.pdf">Supplement A <span aria-hidden="true">↗</span></a><a href="papers/supplement-b.pdf">Supplement B <span aria-hidden="true">↗</span></a><a href="https://github.com/Ryth0312/action-stable-posterior-compression">Replication code <span aria-hidden="true">↗</span></a></div>
+          <p>Only occasional samples reveal the composition of a protein stream. We use linear programming to bound the purity gain from flexible collection times over 21 candidate detector rules.</p>
+          <p>Across three runs, the minimum gains were 0, 12.27 and 8.53 percentage points. We required at least 50% recovery of eluted protein and allowed each gap’s mean purity to fall up to 10 points outside the range of its neighboring samples.</p>
+          <div class="links"><a href="papers/antibody-purification.pdf">Full Paper</a><a href="papers/antibody-purification-supplement.pdf">Supplement</a></div>
+        </div>
+      </article>
+      <article class="paper" id="information">
+        <div class="paper-meta"><b>Statistical theory</b><span>Working paper</span></div>
+        <div class="paper-copy">
+          <h3>Confidence intervals for the value of a measurement</h3>
+          <p class="authors"><strong>Zheyu Shi</strong>, Dongni Ji, Weijie Xu, Dongmei Han, Simon Hsu, Ran Chen</p>
+          <p>How much can a categorical measurement reduce expected loss, and which population mix benefits most? We derive confidence intervals for the maximum gain and show when ties between decisions still allow standard normal inference.</p>
+          <div class="links"><a href="papers/value-of-information.pdf">Full Paper</a><a href="papers/value-of-information-supplement.pdf">Supplement</a></div>
         </div>
       </article>
       <article class="paper">
@@ -67,8 +87,11 @@
     <div class="details">
       <section id="projects" aria-labelledby="project-title">
         <h2 class="section-title" id="project-title">Research projects</h2>
-        <div class="detail-item"><p class="eyebrow">Henlius · Bayesian decision-making</p>
-          <h3><a href="#chromatography">Bayesian decisions for antibody purification</a></h3>
+        <div class="detail-item"><p class="eyebrow">Henlius · Partial identification</p>
+          <h3><a href="#chromatography">Antibody purification with sparse assays</a></h3>
+        </div>
+        <div class="detail-item"><p class="eyebrow">Decision theory · Statistical inference</p>
+          <h3><a href="#information">The value of a measurement across populations</a></h3>
         </div>
         <div class="detail-item"><p class="eyebrow">Shanghai Pulmonary Hospital · 2024–2025</p>
           <h3>Interpretable deep learning for clinical time series</h3>
